@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHUTTERBACK | Pre-Owned Cameras &amp; Photography Gear — India</title>
+<meta name="theme-color" content="#ffffff">
+<script>
+/* Apply the saved (or system) theme before anything paints, so there is no white flash */
+(function () {
+  var theme = null;
+  try { theme = localStorage.getItem('sb-theme'); } catch (e) {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+  if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0B0B0B';
+})();
+</script>
+<style>html[data-theme="dark"]{background:#0B0B0B;color-scheme:dark}</style>
+<meta name="description" content="SHUTTERBACK — Every Camera Has a Story. Carefully selected pre-owned film and digital cameras in India with honest condition grading and transparent pricing in INR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+try {
+  if (sessionStorage.getItem('sb-intro') === '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('no-intro');
+  }
+} catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="intro-lock">
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Shutterback welcome animation">
+  <div class="intro-backdrop" aria-hidden="true"></div>
+  <div class="intro-ambient-reflection" id="intro-reflection" aria-hidden="true"></div>
+  <div class="intro-stage">
+    <div class="shutter-lens" id="shutter-lens" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="shutter-svg" id="shutter-svg">
+        <defs>
+          <radialGradient id="lensGlass" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#fffaf0" stop-opacity="0.98"/>
+            <stop offset="28%" stop-color="#ffe2ab" stop-opacity="0.62"/>
+            <stop offset="58%" stop-color="#5d738d" stop-opacity="0.34"/>
+            <stop offset="85%" stop-color="#1b1c22" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="lensCoating" cx="38%" cy="34%" r="56%">
+            <stop offset="0%" stop-color="#a8d8ff" stop-opacity="0.28"/>
+            <stop offset="48%" stop-color="#c39eff" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="barrelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#33363d"/>
+            <stop offset="35%" stop-color="#17181c"/>
+            <stop offset="70%" stop-color="#111215"/>
+            <stop offset="100%" stop-color="#282b31"/>
+          </linearGradient>
+          <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34373f"/>
+            <stop offset="42%" stop-color="#1b1d22"/>
+            <stop offset="85%" stop-color="#101114"/>
+            <stop offset="100%" stop-color="#08090b"/>
+          </linearGradient>
+          <linearGradient id="bladeEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#ffd58a" stop-opacity="0.16"/>
+          </linearGradient>
+          <radialGradient id="irisShadow" cx="50%" cy="50%" r="50%">
+            <stop offset="72%" stop-color="#000000" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.78"/>
+          </radialGradient>
+          <clipPath id="apertureClip">
+            <circle cx="200" cy="200" r="148"/>
+          </clipPath>
+        </defs>
+        <!-- Outer precision lens barrel -->
+        <circle cx="200" cy="200" r="192" fill="url(#barrelGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="184" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="3"/>
+        <circle cx="200" cy="200" r="176" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="160" fill="#08090b" stroke="rgba(255,213,138,0.18)" stroke-width="1"/>
+        <g class="lens-ticks" id="lens-ticks"></g>
+        <circle cx="200" cy="18" r="2.6" fill="#d6453a"/>
+        <!-- Optical lens element & multi-coating reflections -->
+        <circle class="lens-glow" id="lens-glow" cx="200" cy="200" r="148" fill="url(#lensGlass)"/>
+        <circle class="lens-coating" id="lens-coating" cx="200" cy="200" r="148" fill="url(#lensCoating)"/>
+        <ellipse class="lens-flare" id="lens-flare" cx="170" cy="166" rx="38" ry="18" fill="#ffffff" opacity="0.22" transform="rotate(-28 170 166)"/>
+        <circle cx="232" cy="236" r="12" fill="#ffd58a" opacity="0.14"/>
+        <!-- 9 curved overlapping mechanical shutter blades -->
+        <g clip-path="url(#apertureClip)" id="shutter-blades"></g>
+        <!-- Subtle depth vignette & inner retaining ring -->
+        <circle cx="200" cy="200" r="148" fill="url(#irisShadow)" pointer-events="none"/>
+        <circle cx="200" cy="200" r="149" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="intro-brand" id="intro-brand">
+      <div class="intro-brand-name">SHUTTERBACK</div>
+      <div class="intro-divider" aria-hidden="true"></div>
+      <p class="intro-tagline">Every Camera Has a Story.</p>
+    </div>
+  </div>
+  <div class="intro-flash-bloom" id="intro-flash-bloom" aria-hidden="true"></div>
+  <div class="intro-flash" id="intro-flash" aria-hidden="true"></div>
+  <div class="intro-controls">
+    <button type="button" class="intro-ctrl" id="intro-sound" aria-pressed="false" aria-label="Toggle shutter sound">
+      <span class="sound-dot" aria-hidden="true"></span>
+      <span id="intro-sound-label">Sound: Off</span>
+    </button>
+    <button type="button" class="intro-ctrl intro-skip" id="intro-skip">Skip Intro →</button>
+  </div>
+</div>
+<div id="bubbles-container"></div>
+<header class="header">
+  <a href="#home" class="logo" aria-label="Shutterback home">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2l4 7M21 8l-8 1M20 17l-6-4M12 22l-4-7M3 16l8-1M4 7l6 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>SHUTTERBACK</span>
+  </a>
+  <nav class="nav glass" aria-label="Primary navigation">
+    <a href="#home" class="nav-item active">Home</a>
+    <a href="#cameras" class="nav-item">Cameras</a>
+    <a href="#about" class="nav-item">About</a>
+    <a href="#grading" class="nav-item">Grading</a>
+    <a href="#tradein" class="nav-item">Trade-In</a>
+    <a href="#faq" class="nav-item">FAQ</a>
+  </nav>
+  <div class="head-actions"><button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><button class="cart-btn" id="cart-btn" aria-label="Open cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="badge" id="cart-count" hidden>0</span></button><button class="contact-btn" id="sell-btn">Sell Your Camera</button><button class="menu-btn" id="menu-btn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</header>
+<main class="hero" id="home">
+<div class="hero-content">
+  <div class="leaves-container" id="leaves"></div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">SHUTTERBACK · EVERY CAMERA HAS A STORY.</p>
+    <h1 class="main-title"><span class="outline">Great Photography</span> Doesn't Have to Start New.</h1>
+    <p class="description">Discover carefully selected pre-owned cameras and photography gear. Find your next creative companion without paying the price of brand new.</p>
+    <div class="cam-meta"><b id="meta-name"></b><span id="meta-detail"></span></div>
+    <div class="cta-group">
+      <button class="primary-btn" id="shop-btn">Explore Cameras<span class="plus-icon">+</span></button>
+      <button class="ghost-btn" id="hero-sell-btn">Sell Your Camera</button>
+      <button class="ghost-btn" id="hero-add"></button>
+    </div>
+    <div class="award-badge" id="award" role="link" tabindex="0">
+      <div class="award-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 15L15 18L19 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="award-text"><span class="award-title">INSPECTED &amp; GRADED</span><span class="award-subtitle">TRANSPARENT CONDITION CHECKS</span></div>
+    </div>
+  </div>
+
+  <div class="berries-container-bg" id="berries-bg"></div>
+
+  <div class="hero-center">
+    <div class="main-product-3d" id="product-model"><div class="cam" id="cam"></div></div>
+  </div>
+
+  <div class="berries-container" id="berries-fg"></div>
+
+  <div class="hero-right">
+    <div class="product-carousel">
+      <div class="carousel-cards" id="cards"></div>
+      <div class="carousel-nav">
+        <button class="nav-arrow" id="prev" aria-label="Previous cameras">←</button>
+        <span class="count" id="count"></span>
+        <button class="nav-arrow" id="next" aria-label="Next cameras">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="page">
+<section id="cameras" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">Curated</span> Catalogue</h2><p class="sec-sub">Pre-owned film and digital camera bodies selected for photographers across India. Each unit is individually inspected and graded.</p></div>
+  <div class="filters reveal">
+    <div class="chips" id="brand-chips"></div>
+    <div class="filter-row">
+      <div class="seg" id="era-seg"><button class="on" data-era="all">All</button><button data-era="film">Film</button><button data-era="digital">Digital</button></div>
+      <input class="field" id="search" type="search" placeholder="Search brand, model, or use case" aria-label="Search cameras">
+      <label class="sort">Sort <select class="field" id="sort"><option value="feat">Featured</option><option value="plh">Price: low to high</option><option value="phl">Price: high to low</option><option value="old">Oldest first</option><option value="new">Newest first</option></select></label>
+      <button class="chip on" id="grade-pill" hidden></button>
+      <span class="muted" id="result-count"></span>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty-msg" id="empty" hidden>No cameras match those filters. <button class="link" id="reset-filters">Reset filters</button></p>
+</section>
+
+<section id="about" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">About</span> Shutterback</h2><p class="sec-sub">Every Camera Has a Story. We exist to keep well-built cameras creating instead of gathering dust.</p></div>
+  <div class="mission-grid">
+    <article class="glass-panel pad reveal mission-card">
+      <span class="mission-num">01</span>
+      <h3 class="h3">Make Photography Accessible</h3>
+      <p class="muted">Quality camera bodies should not remain out of reach behind brand-new retail prices. Pre-owned gear opens serious tools to beginners, students, and working creators.</p>
+    </article>
+    <article class="glass-panel pad reveal mission-card">
+      <span class="mission-num">02</span>
+      <h3 class="h3">Give Cameras a Second Chapter</h3>
+      <p class="muted">Classic mechanical film bodies and proven digital workhorses are built to outlast trends. We help well-kept cameras find their next photographer.</p>
+    </article>
+    <article class="glass-panel pad reveal mission-card">
+      <span class="mission-num">03</span>
+      <h3 class="h3">Match Gear to Craft</h3>
+      <p class="muted">Whether you shoot street, portraits, travel, or your first roll of 35mm film, we present honest condition notes and clear use cases to help you choose confidently.</p>
+    </article>
+    <article class="glass-panel pad reveal mission-card">
+      <span class="mission-num">04</span>
+      <h3 class="h3">Encourage Sustainable Ownership</h3>
+      <p class="muted">Buying and trading pre-owned equipment extends product lifecycles, reduces electronic waste, and keeps enduring optical engineering in circulation.</p>
+    </article>
+  </div>
+</section>
+
+<section id="grading" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">Trust</span> &amp; Grading</h2><p class="sec-sub">Transparent condition grading and pre-purchase verification on every camera body. Select a grade to view its criteria.</p></div>
+  <div class="two">
+    <div class="glass-panel pad reveal">
+      <div class="tabs" id="grade-tabs" role="tablist"></div>
+      <div id="grade-panel"></div>
+    </div>
+    <div class="glass-panel pad reveal">
+      <h3 class="h3">What We Check on Every Body</h3>
+      <ul class="checks">
+        <li>Shutter operation across speeds</li><li>Light seals and mirror foam</li><li>Meter response check</li><li>Viewfinder and focusing screen</li>
+        <li>Aperture blades and optical clarity</li><li>Film advance and rewind mechanism</li><li>Flash sync and hot shoe</li><li>Battery compartment and contacts</li>
+        <li>Lens mount and strap lugs</li><li>Sensor and LCD check (digital)</li><li>Fungus and separation inspection</li><li>Test frames or functional dry-fire check</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trust-grid">
+    <article class="glass-panel pad reveal">
+      <h3 class="h3">Condition Transparency</h3>
+      <p class="muted">Every listing clearly states its Grade (A, A-, B+, or B), release year, and category so cosmetic wear is never a surprise.</p>
+    </article>
+    <article class="glass-panel pad reveal">
+      <h3 class="h3">Secure Purchasing &amp; Support</h3>
+      <p class="muted">Need unit-specific details such as shutter actuation count or included accessories before paying? Reach out and our team will verify before dispatch. Accepted payment methods are confirmed at order review.</p>
+    </article>
+    <article class="glass-panel pad reveal">
+      <h3 class="h3">Warranty &amp; Return Policy</h3>
+      <p class="muted">Specific warranty coverage and return window terms are currently pending final confirmation. Please confirm applicable terms with our support team prior to completing payment.</p>
+    </article>
+  </div>
+</section>
+
+<section id="tradein" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">Your Old Camera</span> Deserves a New Story.</h2><p class="sec-sub">Upgrade your photography journey. Share your camera details and explore its potential resale value.</p></div>
+  <div class="two">
+    <form class="glass-panel pad reveal" id="ti-form" novalidate>
+      <h3 class="h3">Indicative Trade-In Valuation</h3>
+      <label class="lbl">Camera<select class="field" id="ti-model"></select></label>
+      <label class="lbl" id="ti-other-wrap" hidden>Estimated market value (₹)<input class="field" id="ti-other" type="number" min="0" step="100" placeholder="e.g. 25000"></label>
+      <label class="lbl">Condition<select class="field" id="ti-cond"><option value=".6">Like new</option><option value=".5" selected>Good — light wear</option><option value=".38">Fair — heavy wear</option><option value=".15">For parts / repair</option></select></label>
+      <label class="check"><input type="checkbox" id="ti-work" checked> Fully working</label>
+      <label class="check"><input type="checkbox" id="ti-box"> Original box and accessories</label>
+      <div class="offer"><span>Estimated resale value</span><b id="ti-offer">—</b></div>
+      <div class="two-in"><label class="lbl">Name<input class="field" id="ti-name" autocomplete="name"></label><label class="lbl">Email<input class="field" id="ti-email" type="email" autocomplete="email"></label></div>
+      <p class="form-msg" id="ti-msg" role="status"></p>
+      <button class="btn-lg" type="submit">Request Trade-In Valuation</button>
+    </form>
+    <div class="glass-panel pad reveal steps">
+      <h3 class="h3">How Trade-In Works</h3>
+      <ol>
+        <li><b>Get an indicative value.</b> Choose your camera model and condition to preview an estimated resale value in ₹ INR.</li>
+        <li><b>Share your details.</b> Submit your valuation request so our team can review your camera details and coordinate handover or insured shipping *(shipping terms to be confirmed)*.</li>
+        <li><b>Physical inspection.</b> Our technicians inspect functionality, optics, and condition against your submission.</li>
+        <li><b>Final settlement.</b> Once inspected and agreed, receive your payout via bank transfer or store credit *(payout timeline to be confirmed)*.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="why-shutterback" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">Why Photographers</span> Choose Shutterback</h2><p class="sec-sub">No fabricated ratings or scripted reviews — just clear standards built for India's photography community.</p></div>
+  <div class="rev-grid">
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Transparent Grading</span>
+      <h3 class="h3">Clear Cosmetic &amp; Functional Grades</h3>
+      <p class="muted">Every camera is classified from Grade A to Grade B with plain-English explanations of wear, viewfinder clarity, and mechanical health.</p>
+    </article>
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Localised for India</span>
+      <h3 class="h3">Straightforward INR Pricing</h3>
+      <p class="muted">Browse pre-owned film and digital bodies with transparent Indian Rupee pricing and Indian number formatting — no currency guesswork.</p>
+    </article>
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Pre-Owned Curated</span>
+      <h3 class="h3">Iconic Film &amp; Digital Bodies</h3>
+      <p class="muted">From mechanical 35mm SLRs and rangefinders to full-frame DSLRs and mirrorless cameras, every body in our catalogue is chosen for real-world reliability.</p>
+    </article>
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Guided Buying</span>
+      <h3 class="h3">Honest Use-Case Context</h3>
+      <p class="muted">Not sure whether a manual film SLR or a digital full-frame body fits your workflow? Each listing notes ideal shooting scenarios without hype.</p>
+    </article>
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Upgrade Friendly</span>
+      <h3 class="h3">Built-In Trade-In Estimator</h3>
+      <p class="muted">Looking to move up to your next body? Estimate the indicative resale value of your existing camera right on the page before submitting.</p>
+    </article>
+    <article class="glass-panel pad reveal benefit-card">
+      <span class="benefit-tag">Circular Craft</span>
+      <h3 class="h3">Sustainable Gear Lifecycle</h3>
+      <p class="muted">Keeping classic and modern cameras in active hands saves resources while making dependable photography tools more attainable.</p>
+    </article>
+  </div>
+</section>
+
+<section id="faq" class="section">
+  <div class="sec-head reveal"><h2 class="sec-title"><span class="outline">Frequently</span> Asked Questions</h2><p class="sec-sub">Clear answers based on our current processes. Items marked for confirmation are finalised directly with our team prior to checkout.</p></div>
+  <div class="faq-list">
+    <details class="glass-panel faq-item reveal" open>
+      <summary>How are pre-owned camera conditions graded?</summary>
+      <div class="faq-ans"><p class="muted">Every camera body is assigned one of four grades — <b>Grade A</b> (Like new), <b>Grade A-</b> (Excellent), <b>Grade B+</b> (Very good), or <b>Grade B</b> (Good). Cosmetic wear increases across grades, while functional readiness is verified on every unit listed.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>What does your product inspection cover?</summary>
+      <div class="faq-ans"><p class="muted">Our inspection checklist covers shutter response across speeds, light seals and mirror foam, meter check, viewfinder and focusing screen, aperture blades and optics, film advance/rewind (for film bodies), sensor and LCD (for digital bodies), battery contacts, mount/strap lugs, and fungus or separation checks.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>What accessories are included with each camera?</summary>
+      <div class="faq-ans"><p class="muted">Because each pre-owned unit is unique, included accessories (such as body caps, straps, batteries, chargers, or original boxes) vary by listing. <b>Confirmation required:</b> Please enquire before placing your order to confirm exact accessories included with a specific unit.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>Is a warranty included on pre-owned cameras?</summary>
+      <div class="faq-ans"><p class="muted"><b>Policy to be confirmed:</b> Warranty duration and coverage terms are currently pending final confirmation by the Shutterback team. Please contact us prior to purchase for written warranty details applicable to your selected camera.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>Which payment methods are accepted?</summary>
+      <div class="faq-ans"><p class="muted"><b>Policy to be confirmed:</b> Accepted Indian payment options (such as UPI, debit/credit cards, net banking, or bank transfer) are being finalised and will be confirmed with you when reviewing your order request.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>How does delivery across India work?</summary>
+      <div class="faq-ans"><p class="muted"><b>Policy to be confirmed:</b> Pan-India courier partners, dispatch timelines, transit insurance, and shipping charges are pending final confirmation and will be shared before order dispatch.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>What is your return policy?</summary>
+      <div class="faq-ans"><p class="muted"><b>Policy to be confirmed:</b> Return eligibility windows, inspection conditions, and refund processes are pending confirmation. Please ask our support team for the applicable return terms before confirming your order.</p></div>
+    </details>
+    <details class="glass-panel faq-item reveal">
+      <summary>How can I sell or trade in my old camera?</summary>
+      <div class="faq-ans"><p class="muted">Use the <a href="#tradein" class="link">Trade-In valuation calculator</a> to select your camera model and condition for an indicative ₹ INR estimate, then submit your contact details. Final offer confirmation follows a physical inspection; shipping/pickup arrangements and payout timelines will be confirmed directly with you.</p></div>
+    </details>
+  </div>
+</section>
+
+<footer id="contact" class="footer">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <h3 class="foot-title">SHUTTERBACK</h3>
+      <p class="muted">Every Camera Has a Story. India's curated marketplace for inspected pre-owned film and digital cameras.</p>
+      <div class="foot-meta-list">
+        <p class="muted"><b>Email:</b> [Add verified business email]</p>
+        <p class="muted"><b>Phone / WhatsApp:</b> [Add verified Indian contact number]</p>
+        <p class="muted"><b>Location:</b> [Add verified city / studio address, India]</p>
+        <p class="muted"><b>Hours:</b> Mon–Sat, 10:00–18:00 IST [Confirm hours]</p>
+        <p class="muted"><b>Social:</b> [Add verified Instagram / YouTube links]</p>
+      </div>
+    </div>
+    <form id="ct-form" novalidate>
+      <h3 class="foot-title">Get in Touch</h3>
+      <p class="muted" style="margin-bottom:1rem">Questions about unit condition, shutter count, accessories, or a trade-in? Send us a note.</p>
+      <div class="two-in"><label class="lbl">Name<input class="field" id="ct-name" autocomplete="name"></label><label class="lbl">Email<input class="field" id="ct-email" type="email" autocomplete="email"></label></div>
+      <label class="lbl">Message<textarea class="field" id="ct-msg" rows="3"></textarea></label>
+      <p class="form-msg" id="ct-status" role="status"></p>
+      <button class="btn-lg" type="submit">Send Message</button>
+    </form>
+    <div>
+      <h3 class="foot-title">Stock Alerts</h3>
+      <p class="muted">Receive updates when newly inspected cameras are added to the catalogue.</p>
+      <form id="nl-form" class="nl" novalidate><input class="field" id="nl-email" type="email" placeholder="Enter your email address" aria-label="Email"><button class="btn-sm" type="submit">Subscribe</button></form>
+      <p class="form-msg" id="nl-msg" role="status"></p>
+      <div class="foot-col-links">
+        <div>
+          <span class="foot-col-hd">Navigate</span>
+          <nav class="foot-links" aria-label="Footer navigation">
+            <a href="#home">Home</a>
+            <a href="#cameras">Cameras</a>
+            <a href="#about">About</a>
+            <a href="#grading">Grading &amp; Trust</a>
+            <a href="#tradein">Trade-In</a>
+            <a href="#why-shutterback">Why Shutterback</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+        </div>
+        <div>
+          <span class="foot-col-hd">Categories</span>
+          <div class="foot-links foot-cats" id="foot-cats">
+            <button type="button" class="link-plain" data-cat-era="all">All Cameras</button>
+            <button type="button" class="link-plain" data-cat-era="film">Film Cameras</button>
+            <button type="button" class="link-plain" data-cat-era="digital">Digital Cameras</button>
+            <button type="button" class="link-plain" data-cat-q="SLR">35mm SLRs</button>
+            <button type="button" class="link-plain" data-cat-q="rangefinder">Rangefinders</button>
+            <button type="button" class="link-plain" data-cat-q="mirrorless">Mirrorless &amp; DSLRs</button>
+          </div>
+        </div>
+        <div>
+          <span class="foot-col-hd">Policies</span>
+          <div class="foot-links">
+            <button type="button" class="link-plain" data-policy="privacy">Privacy Policy</button>
+            <button type="button" class="link-plain" data-policy="terms">Terms &amp; Conditions</button>
+            <button type="button" class="link-plain" data-policy="returns">Return Policy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="copy">© 2026 SHUTTERBACK. Every Camera Has a Story.</p>
+</footer>
+</div>
+
+<div id="overlay"></div>
+<aside id="cart" class="cart" aria-hidden="true" aria-label="Cart">
+  <div class="cart-head"><h3>Your Cart</h3><button class="icon-btn" id="cart-close" aria-label="Close cart">✕</button></div>
+  <div id="cart-body"><ul id="cart-items"></ul><div class="cart-foot"><div class="cart-total"><span>Subtotal</span><b id="cart-total">₹0</b></div><div class="cart-total cart-total-sub"><span>Shipping &amp; GST</span><span class="muted">Confirmed at order review</span></div><button class="btn-lg" id="checkout">Proceed to Checkout</button></div></div>
+  <div id="cart-done" hidden><p class="done-title">Order Request Recorded ✓</p><p class="muted">Reference <b id="order-ref"></b> (<span id="order-total"></span>). Our team will verify unit availability, included accessories, and payment details with you before dispatch.</p><button class="btn-lg" id="cart-continue">Continue Browsing</button></div>
+</aside>
+
+<div id="modal-backdrop" class="modal-backdrop" hidden>
+  <div id="detail-modal" class="modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="md-title">
+    <button type="button" class="icon-btn modal-close" id="md-close" aria-label="Close modal">✕</button>
+    <div id="md-body"></div>
+  </div>
+</div>
+
+<button id="to-top" class="to-top" aria-label="Back to top">↑</button>
+<div id="toast" role="status"></div>
+
+<script src="pricing-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>   
